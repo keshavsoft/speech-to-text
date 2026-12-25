@@ -7,5 +7,5 @@ export function updateStats() {
 export function syncFinalFromTextarea() {
     const el = document.getElementById("transcript");
     const text = el ? el.value.trim() : "";
-    state.finalTranscript = text ? text + " " : "";
+    state.finalTranscript = text ? text + "\n" : "";
 }

@@ -86,7 +86,7 @@ export async function startRecognition() {
                 if (key && key === state.lastFinalKey && now - state.lastFinalTime < 1500) continue;
                 state.lastFinalKey = key;
                 state.lastFinalTime = now;
-                state.finalTranscript += text + " ";
+                state.finalTranscript += text.trim() + "\n";
                 elements.heardLine.textContent = "Heard: " + text.trim();
             } else {
                 interim += text;
