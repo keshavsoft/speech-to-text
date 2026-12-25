@@ -1,23 +1,14 @@
 import bindings from "./bindings.json" with { type: "json" };
-import { ACTIONS } from "./actions.js";
+import ACTIONS from "./actions.js";
 import { IS_IOS, elements } from "./state.js";
 import { showError } from "./ui/error.js";
 import { updateStats } from "./ui/stats.js";
 import { resizeCanvas } from "./wave/index.js";
 import { isSupported } from "./actions/startRecognition.js";
 
-function bindEvents() {
-    for (const { id, event, action } of bindings) {
-        const el = document.getElementById(id);
-        const handler = ACTIONS[action];
-        if (el && handler) {
-            el.addEventListener(event, handler);
-        }
-    }
-}
-
 function init() {
-    bindEvents();
+    window.ks.domPrimitive.bindings.bindEvents("app-card", bindings, ACTIONS);
+
     updateStats();
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
