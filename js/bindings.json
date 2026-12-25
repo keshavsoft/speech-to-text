@@ -1,0 +1,8 @@
+[
+    { "id": "startBtn", "event": "click", "action": "startRecognition" },
+    { "id": "stopBtn", "event": "click", "action": "stopRecognition" },
+    { "id": "clearBtn", "event": "click", "action": "clearTranscript" },
+    { "id": "copyBtn", "event": "click", "action": "copyTranscript" },
+    { "id": "downloadBtn", "event": "click", "action": "downloadTranscript" },
+    { "id": "transcript", "event": "input", "action": "onTranscriptInput" }
+]
