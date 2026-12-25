@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="te">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Telugu Speech to Text</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-blur-circle-1"></div>
+    <div class="bg-blur-circle-2"></div>
+
+    <div class="container">
+        <h1>🎤 తెలుగు Speech to Text</h1>
+        <p class="subtitle">Speak in Telugu — listening starts automatically</p>
+
+        <div id="app-card" class="card">
+            <div class="visualizer-container">
+                <div class="status-bar">
+                    <span class="status-indicator">
+                        <span class="status-dot idle" id="statusDot"></span>
+                        <span id="stText" class="idle">Ready</span>
+                    </span>
+                </div>
+                <canvas id="visualizer" height="56"></canvas>
+                <div id="heardLine" class="heard-line">Heard: —</div>
+            </div>
+
+            <textarea id="transcript" placeholder="తెలుగులో మాట్లాడండి… మీ మాటలు ఇక్కడ కనిపిస్తాయి."></textarea>
+
+            <div id="errorBanner" class="error-banner hidden">
+                <span class="error-icon">⚠️</span>
+                <span id="errorMessage" class="error-message"></span>
+            </div>
+
+            <div class="main-actions">
+                <button id="startBtn" class="btn btn-start" type="button">
+                    <span class="btn-icon">🎤</span> Start
+                </button>
+                <button id="stopBtn" class="btn btn-stop" type="button" disabled>
+                    <span class="btn-icon">■</span> Stop
+                </button>
+            </div>
+            <button id="printBtn" class="btn btn-outline btn-small" type="button">
+                <span class="btn-icon">🖨️</span> Print Transcript
+            </button>
+        </div>
+    </div>
+
+    <div id="printArea" aria-hidden="true"></div>
+
+    <script src="https://keshavsoft.github.io/dom-primitive-bindings/dist/min.js" type="module"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

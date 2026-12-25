@@ -426,3 +426,37 @@ textarea::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); 
     .lang-wrapper { grid-column: span 2; min-width: 0; }
     textarea { min-height: 180px; padding: 14px; font-size: 1rem; }
 }
+
+/* Print — only the exact transcript text, no border, auto height */
+#printArea {
+    display: none;
+}
+
+@media print {
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        display: block;
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+    }
+
+    body > :not(#printArea) {
+        display: none !important;
+    }
+
+    #printArea {
+        display: block !important;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: #fff;
+        color: #000;
+        font-family: var(--font-inter);
+        font-size: 14pt;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}

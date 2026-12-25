@@ -1,10 +1,12 @@
 import { startRecognition } from "./actions/startRecognition.js";
 import { stopRecognition } from "./actions/stopRecognition.js";
 import { onTranscriptInput } from "./actions/onTranscriptInput.js";
+import { printTranscript } from "./actions/printTranscript.js";
 
 const CLICK_HANDLERS = {
     startBtn: startRecognition,
-    stopBtn: stopRecognition
+    stopBtn: stopRecognition,
+    printBtn: printTranscript
 };
 
 function handleClick(event) {
