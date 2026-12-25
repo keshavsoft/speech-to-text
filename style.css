@@ -433,6 +433,11 @@ textarea::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); 
 }
 
 @media print {
+    @page {
+        margin: 0;
+    }
+
+    html,
     body {
         background: #fff !important;
         color: #000 !important;
