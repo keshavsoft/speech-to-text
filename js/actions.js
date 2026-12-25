@@ -1,16 +1,10 @@
 import { startRecognition } from "./actions/startRecognition.js";
 import { stopRecognition } from "./actions/stopRecognition.js";
-import { clearTranscript } from "./actions/clearTranscript.js";
-import { copyTranscript } from "./actions/copyTranscript.js";
-import { downloadTranscript } from "./actions/downloadTranscript.js";
 import { onTranscriptInput } from "./actions/onTranscriptInput.js";
 
 const CLICK_HANDLERS = {
     startBtn: startRecognition,
-    stopBtn: stopRecognition,
-    clearBtn: clearTranscript,
-    copyBtn: copyTranscript,
-    downloadBtn: downloadTranscript
+    stopBtn: stopRecognition
 };
 
 function handleClick(event) {

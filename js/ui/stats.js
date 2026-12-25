@@ -1,12 +1,11 @@
-import { elements, state } from "../state.js";
+import { state } from "../state.js";
 
 export function updateStats() {
-    const text = elements.transcriptEl.value.trim();
-    elements.wordCount.textContent = text ? text.split(/\s+/).length : 0;
-    elements.charCount.textContent = elements.transcriptEl.value.length;
+    // Minimal UI: counters removed.
 }
 
 export function syncFinalFromTextarea() {
-    const text = elements.transcriptEl.value.trim();
+    const el = document.getElementById("transcript");
+    const text = el ? el.value.trim() : "";
     state.finalTranscript = text ? text + " " : "";
 }

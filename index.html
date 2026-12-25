@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="te">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Speech to Text</title>
+    <title>Telugu Speech to Text</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -18,113 +18,38 @@
     <div class="bg-blur-circle-2"></div>
 
     <div class="container">
-        <h1>🎤 Speech to Text</h1>
-        <p class="subtitle">Speak and your words appear as text — works on phone and computer</p>
+        <h1>🎤 తెలుగు Speech to Text</h1>
+        <p class="subtitle">Speak in Telugu — listening starts automatically</p>
 
         <div id="app-card" class="card">
-            <!-- Status + visualizer -->
             <div class="visualizer-container">
                 <div class="status-bar">
                     <span class="status-indicator">
                         <span class="status-dot idle" id="statusDot"></span>
                         <span id="stText" class="idle">Ready</span>
                     </span>
-                    <div class="info-bar">
-                        <span class="stat-pill"><span id="wordCount">0</span> words</span>
-                        <span class="stat-pill"><span id="charCount">0</span> chars</span>
-                    </div>
                 </div>
                 <canvas id="visualizer" height="56"></canvas>
                 <div id="heardLine" class="heard-line">Heard: —</div>
             </div>
 
-            <!-- Transcript -->
-            <textarea id="transcript"
-                placeholder="Tap Start Listening and speak… Your transcription will appear here."></textarea>
+            <textarea id="transcript" placeholder="తెలుగులో మాట్లాడండి… మీ మాటలు ఇక్కడ కనిపిస్తాయి."></textarea>
 
-            <!-- Error banner -->
             <div id="errorBanner" class="error-banner hidden">
                 <span class="error-icon">⚠️</span>
                 <span id="errorMessage" class="error-message"></span>
             </div>
 
-            <!-- Controls -->
             <div class="main-actions">
                 <button id="startBtn" class="btn btn-start" type="button">
-                    <span class="btn-icon">🎤</span> Start Listening
+                    <span class="btn-icon">🎤</span> Start
                 </button>
                 <button id="stopBtn" class="btn btn-stop" type="button" disabled>
                     <span class="btn-icon">■</span> Stop
                 </button>
             </div>
-
-            <div class="divider"></div>
-
-            <div class="utility-actions">
-                <div class="lang-wrapper">
-                    <label for="langInput">Language</label>
-                    <select id="langInput" aria-label="Recognition language">
-                        <optgroup>
-                            <option value="en-IN" selected>English (India)</option>
-                            <option value="hi-IN">Hindi</option>
-                            <option value="te-IN">Telugu</option>
-                            <option value="ta-IN">Tamil</option>
-                            <option value="bn-IN">Bengali</option>
-                            <option value="mr-IN">Marathi</option>
-                            <option value="gu-IN">Gujarati</option>
-                            <option value="kn-IN">Kannada</option>
-                            <option value="ml-IN">Malayalam</option>
-                            <option value="pa-IN">Punjabi</option>
-                            <option value="or-IN">Odia</option>
-                            <option value="as-IN">Assamese</option>
-                            <option value="ur-IN">Urdu</option>
-                            <option value="ne-IN">Nepali</option>
-                            <option value="ks-IN">Kashmiri</option>
-                            <option value="kok-IN">Konkani</option>
-                            <option value="mai-IN">Maithili</option>
-                            <option value="doi-IN">Dogri</option>
-                            <option value="mni-IN">Manipuri</option>
-                            <option value="sat-IN">Santali</option>
-                            <option value="sd-IN">Sindhi</option>
-                            <option value="brx-IN">Bodo</option>
-                            <option value="sa-IN">Sanskrit</option>
-                            <option value="en-US">English (US)</option>
-                            <option value="en-GB">English (UK)</option>
-                            <option value="en-AU">English (Australia)</option>
-                            <option value="es-ES">Spanish</option>
-                            <option value="fr-FR">French</option>
-                            <option value="fr-CA">French (Canada)</option>
-                            <option value="de-DE">German</option>
-                            <option value="it-IT">Italian</option>
-                            <option value="pt-BR">Portuguese (Brazil)</option>
-                            <option value="pt-PT">Portuguese (Portugal)</option>
-                            <option value="ja-JP">Japanese</option>
-                            <option value="ko-KR">Korean</option>
-                            <option value="zh-CN">Chinese (Simplified)</option>
-                            <option value="zh-TW">Chinese (Traditional)</option>
-                            <option value="ar-SA">Arabic</option>
-                            <option value="ru-RU">Russian</option>
-                            <option value="tr-TR">Turkish</option>
-                            <option value="nl-NL">Dutch</option>
-                            <option value="sv-SE">Swedish</option>
-                            <option value="pl-PL">Polish</option>
-                            <option value="vi-VN">Vietnamese</option>
-                            <option value="th-TH">Thai</option>
-                            <option value="id-ID">Indonesian</option>
-                            <option value="ms-MY">Malay</option>
-                            <option value="fil-PH">Filipino</option>
-                            <option value="uk-UA">Ukrainian</option>
-                        </optgroup>
-                    </select>
-                </div>
-                <button id="copyBtn" class="btn btn-small btn-outline" type="button">📋 Copy</button>
-                <button id="downloadBtn" class="btn btn-small btn-outline" type="button">⬇ Save</button>
-                <button id="clearBtn" class="btn btn-small btn-outline btn-clear" type="button">🧹 Clear</button>
-            </div>
         </div>
     </div>
-
-    <div id="toast" class="toast hidden">Done</div>
 
     <script src="https://keshavsoft.github.io/dom-primitive-bindings/dist/min.js" type="module"></script>
     <script type="module" src="./js/index.js"></script>

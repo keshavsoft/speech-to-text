@@ -1,4 +1,4 @@
-import { IS_IOS, SpeechRecognition, elements, state } from "../state.js";
+import { DEFAULT_LANG, IS_IOS, SpeechRecognition, elements, state } from "../state.js";
 import { clearError, showError } from "../ui/error.js";
 import { resetControls, setStatus } from "../ui/status.js";
 import { updateStats } from "../ui/stats.js";
@@ -10,11 +10,7 @@ export function isSupported() {
 }
 
 function currentLang() {
-    const v = elements.langInput.value
-        .trim()
-        .replace(/\s+/g, "")
-        .replace(/-([a-z]{2,})$/i, (m, r) => "-" + r.toUpperCase());
-    return v || "en-US";
+    return DEFAULT_LANG;
 }
 
 async function primeMicrophone() {
