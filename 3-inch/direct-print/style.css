@@ -455,7 +455,7 @@ textarea::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); 
     #printArea {
         display: block !important;
         margin: 0;
-        padding: 0 0 2em 0;
+        padding: 0 2mm 10mm 6mm;
         border: none;
         background: #fff;
         color: #000;
