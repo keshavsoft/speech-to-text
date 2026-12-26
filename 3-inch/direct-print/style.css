@@ -434,6 +434,7 @@ textarea::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); 
 
 @media print {
     @page {
+        size: 80mm auto;
         margin: 0;
     }
 
@@ -454,14 +455,19 @@ textarea::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); 
     #printArea {
         display: block !important;
         margin: 0;
-        padding: 0;
+        padding: 0 0 2em 0;
         border: none;
         background: #fff;
         color: #000;
         font-family: var(--font-inter);
-        font-size: 14pt;
+        font-size: 21pt;
         line-height: 1.5;
         white-space: pre-wrap;
         word-break: break-word;
+    }
+
+    #printArea::after {
+        content: "\A\A";
+        white-space: pre;
     }
 }
