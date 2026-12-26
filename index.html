@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Telugu Speech to Text — Flavors</title>
+    <title>Telugu Speech to Text — Printer Sizes</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -18,20 +18,9 @@
             padding: 24px 16px;
         }
         main { width: 100%; max-width: 680px; }
-        h1 {
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .subtitle {
-            color: #a1a1aa;
-            text-align: center;
-            margin-bottom: 28px;
-        }
-        .grid {
-            display: grid;
-            gap: 14px;
-        }
+        h1 { font-size: 2rem; text-align: center; margin-bottom: 8px; }
+        .subtitle { color: #a1a1aa; text-align: center; margin-bottom: 28px; }
+        .grid { display: grid; gap: 14px; }
         a.card {
             display: block;
             text-decoration: none;
@@ -42,10 +31,7 @@
             padding: 20px;
             transition: border-color 0.2s, transform 0.2s;
         }
-        a.card:hover {
-            border-color: #6366f1;
-            transform: translateY(-2px);
-        }
+        a.card:hover { border-color: #6366f1; transform: translateY(-2px); }
         .title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
         .desc { color: #a1a1aa; font-size: 0.95rem; }
         .path {
@@ -61,22 +47,17 @@
 <body>
     <main>
         <h1>🎤 తెలుగు Speech to Text</h1>
-        <p class="subtitle">Choose a self-contained flavor</p>
+        <p class="subtitle">Choose your thermal printer width (self-contained folders)</p>
         <div class="grid">
-            <a class="card" href="./direct-print/">
-                <div class="title">🖨️ Direct Print</div>
-                <div class="desc">Auto-starts voice capture and prints only the transcript text with zero margins.</div>
-                <span class="path">./direct-print/</span>
+            <a class="card" href="./2-inch/direct-print/">
+                <div class="title">🧾 2-Inch (58 mm) Thermal Printer</div>
+                <div class="desc">Direct Print configured for 58 mm rolls with 4 mm left padding so characters never clip.</div>
+                <span class="path">./2-inch/direct-print/</span>
             </a>
-            <a class="card" href="./direct-voice/">
-                <div class="title">🎙️ Direct Voice</div>
-                <div class="desc">Auto-starts listening immediately when the page loads.</div>
-                <span class="path">./direct-voice/</span>
-            </a>
-            <a class="card" href="./manual/">
-                <div class="title">✋ Manual</div>
-                <div class="desc">Waits for you to click Start before capturing voice.</div>
-                <span class="path">./manual/</span>
+            <a class="card" href="./3-inch/direct-print/">
+                <div class="title">🧾 3-Inch (80 mm) Thermal Printer</div>
+                <div class="desc">Direct Print configured for 80 mm rolls with 4 mm left/right padding.</div>
+                <span class="path">./3-inch/direct-print/</span>
             </a>
         </div>
     </main>
