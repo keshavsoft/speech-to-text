@@ -3,68 +3,179 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Telugu Speech to Text — Printer Sizes</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>తెలుగు మాట నుండి ముద్రణ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #09090b;
+            --card-bg: #141419;
+            --card-border: rgba(255, 255, 255, 0.12);
+            --card-hover: #6366f1;
+            --card-v2: #16a34a;
+            --text: #f4f4f5;
+            --muted: #b4b4be;
+            --font: "Noto Sans Telugu", system-ui, sans-serif;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: #09090b;
-            color: #f4f4f5;
-            min-height: 100vh;
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-block-size: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px 16px;
+            padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+            line-height: 1.5;
+            overflow-wrap: break-word;
         }
-        main { width: 100%; max-width: 680px; }
-        h1 { font-size: 2rem; text-align: center; margin-bottom: 8px; }
-        .subtitle { color: #a1a1aa; text-align: center; margin-bottom: 28px; }
-        .grid { display: grid; gap: 14px; }
+        main {
+            inline-size: 100%;
+            max-inline-size: 980px;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 2.5dvh, 1.75rem);
+        }
+        header {
+            text-align: center;
+        }
+        h1 {
+            font-size: clamp(1.75rem, 1rem + 3vw, 2.9rem);
+            font-weight: 800;
+            text-wrap: balance;
+            margin-block-end: 0.35rem;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(1rem, 0.85rem + 1vw, 1.25rem);
+            text-wrap: pretty;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+            gap: clamp(0.85rem, 2dvh, 1.25rem);
+        }
         a.card {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.45rem;
+            min-block-size: 120px;
             text-decoration: none;
             color: inherit;
-            background: #141419;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 20px;
-            transition: border-color 0.2s, transform 0.2s;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: clamp(1.25rem, 3vw, 1.75rem);
+            cursor: pointer;
+            transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
         }
-        a.card:hover { border-color: #6366f1; transform: translateY(-2px); }
-        .title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
-        .desc { color: #a1a1aa; font-size: 0.95rem; }
-        .path {
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: #818cf8;
-            font-family: ui-monospace, Menlo, Consolas, monospace;
+        a.card:hover,
+        a.card:focus-visible {
+            border-color: var(--card-hover);
+            background: #1b1b26;
+            outline: none;
+            transform: translateY(-2px);
+        }
+        a.card:active {
+            transform: scale(0.985);
+            background: #232334;
+        }
+        a.card.featured {
+            border-color: rgba(22, 163, 74, 0.55);
+            background: linear-gradient(145deg, rgba(22, 163, 74, 0.14), #141419 65%);
+        }
+        a.card.featured:hover,
+        a.card.featured:focus-visible {
+            border-color: var(--card-v2);
+            background: linear-gradient(145deg, rgba(22, 163, 74, 0.24), #1b1f22 65%);
+        }
+        .title {
+            font-size: clamp(1.2rem, 0.9rem + 1.2vw, 1.5rem);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.15rem 0.65rem;
+            border-radius: 99px;
+            background: var(--card-v2);
+            color: #fff;
+        }
+        .badge.old {
+            background: #4f46e5;
+        }
+        .desc {
+            color: var(--muted);
+            font-size: clamp(0.98rem, 0.88rem + 0.5vw, 1.12rem);
+            text-wrap: pretty;
+        }
+        footer {
+            text-align: center;
+            margin-block-start: 0.25rem;
+        }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            padding: 0 1rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 99px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+        footer a:hover,
+        footer a:focus-visible {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.06);
+            outline: none;
         }
     </style>
 </head>
 
 <body>
     <main>
-        <h1>🎤 తెలుగు Speech to Text</h1>
-        <p class="subtitle">Choose your thermal printer width (self-contained folders)</p>
+        <header>
+            <h1>🎤 తెలుగు మాట నుండి ముద్రణ</h1>
+            <p class="subtitle">మీ ప్రింటర్ పరిమాణాన్ని మరియు విధానాన్ని ఎంచుకోండి</p>
+        </header>
         <div class="grid">
-            <a class="card" href="./2-inch/direct-print/">
-                <div class="title">🧾 2-Inch (58 mm) Thermal Printer</div>
-                <div class="desc">Direct Print configured for 58 mm rolls with 4 mm left padding so characters never clip.</div>
-                <span class="path">./2-inch/direct-print/</span>
-            </a>
-            <a class="card" href="./3-inch/direct-print/">
-                <div class="title">🧾 3-Inch (80 mm) — Direct Print</div>
-                <div class="desc">Manual print button with verified 21pt font and 6 mm left padding.</div>
-                <span class="path">./3-inch/direct-print/</span>
+            <a class="card featured" href="./3-inch/auto-print-v2/">
+                <div class="title">
+                    <span>✨ 3 అంగుళాల (80 మిమీ) — స్వయంచాలక ముద్రణ</span>
+                    <span class="badge">వెర్షన్ 2</span>
+                </div>
+                <div class="desc">పెద్ద తెలుగు అక్షరాలు • స్క్రోల్ లేని తెర • మైక్ ఆటో రీకనెక్ట్ • మాట్లాడగానే ముద్రిస్తుంది.</div>
             </a>
             <a class="card" href="./3-inch/auto-print/">
-                <div class="title">⚡ 3-Inch (80 mm) — Auto-Print (Hands-Free)</div>
-                <div class="desc">Speak an item → prints &amp; auto-cuts immediately → clears &amp; waits for the next word.</div>
-                <span class="path">./3-inch/auto-print/</span>
+                <div class="title">
+                    <span>⚡ 3 అంగుళాల (80 మిమీ) — స్వయంచాలక ముద్రణ</span>
+                    <span class="badge old">వెర్షన్ 1</span>
+                </div>
+                <div class="desc">పాత పనిచేసే వెర్షన్ — మాట్లాడగానే ముద్రించి కట్ చేస్తుంది.</div>
+            </a>
+            <a class="card" href="./3-inch/direct-print/">
+                <div class="title">🧾 3 అంగుళాల (80 మిమీ) — సాధారణ ముద్రణ</div>
+                <div class="desc">పెద్ద అక్షరాలతో మాటలను చూసి బటన్ నొక్కినప్పుడు ముద్రిస్తుంది.</div>
+            </a>
+            <a class="card" href="./2-inch/direct-print/">
+                <div class="title">🧾 2 అంగుళాల (58 మిమీ) — సాధారణ ముద్రణ</div>
+                <div class="desc">చిన్న పేపర్ రోల్ కోసం సిద్ధం చేసిన సాధారణ ముద్రణ.</div>
             </a>
         </div>
+        <footer>
+            <a href="./docs/">📖 ప్రాజెక్ట్ కథ &amp; వివరాలు</a>
+        </footer>
     </main>
 </body>
 

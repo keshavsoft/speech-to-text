@@ -2,6 +2,9 @@
 
 A simple, responsive browser-based speech-to-text app. Speak and your words appear as text in real time. Built with vanilla HTML/CSS/JS and the browser's built-in Web Speech API — no frameworks, no backend, no paid APIs.
 
+- **Live App (Telugu UI):** https://keshavsoft.github.io/speech-to-text/
+- **Developer Docs & Story (English):** https://keshavsoft.github.io/speech-to-text/docs/ (`./docs/`)
+
 ## Requirements
 
 - **HTTPS or localhost.** Microphone access and speech recognition only work in a secure context. `file://` and plain `http://` (except localhost) will not work — the app shows an error explaining this.

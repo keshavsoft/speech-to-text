@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01 · Evolution &amp; Architecture | Speech to Text Docs</title>
+  <style>
+    :root{--ink:#182438;--muted:#64748b;--line:#dbe3ec;--blue:#173b61;--blue2:#245b86;--pale:#f3f7fb;--soft:#edf4fa;--green:#16734b;--amber:#9a5b12;--codebg:#0f172a;--codefg:#e2e8f0}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1120px;margin:30px auto;padding:0 18px 60px}
+    .shell{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+    nav{display:flex;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:22px;font-size:14px}
+    nav a{color:#205987;text-decoration:none;font-weight:650}
+    .hero{background:var(--blue);color:#fff;border-radius:14px;padding:28px 32px}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9d9e9;font-weight:800}
+    .hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0}
+    .hero p{color:#e2edf7;margin:8px 0 0;max-width:780px}
+    h2{font-size:22px;line-height:1.25;margin:30px 0 10px;color:var(--ink)}
+    p{margin:8px 0;max-width:78ch}
+    .callout{background:var(--soft);border:1px solid #d7e4f0;border-left:4px solid var(--blue2);border-radius:10px;padding:14px 18px;margin:16px 0}
+    .callout.warn{background:#fdf3e6;border-color:#f2d6b0;border-left-color:var(--amber)}
+    pre{background:var(--codebg);color:var(--codefg);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0 16px}
+    code{background:#eef3f8;padding:2px 6px;border-radius:5px;font-size:14px}
+    pre code{background:transparent;padding:0;color:inherit}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:#f3f7fb;color:var(--blue)}
+    .links{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    @media(max-width:760px){.shell{padding:16px}.hero{padding:22px 20px}pre{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="shell">
+      <nav>
+        <a href="../index.html">← Docs Home</a>
+        <a href="../../index.html">Live App (Telugu UI)</a>
+        <a href="../02-printing-and-hardware/index.html">Next: 02 · Thermal Printing &amp; Hardware →</a>
+      </nav>
+
+      <header class="hero">
+        <div class="eyebrow">Chapter 01 · Story &amp; Design</div>
+        <h1>Evolution &amp; Architecture</h1>
+        <p>From a simple browser dictation box to a resilient, hands-free, pure-Telugu kiosk interface — and why every step lives in its own isolated folder.</p>
+      </header>
+
+      <h2>How the App Evolved</h2>
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Folder</th><th>What It Solved</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Manual</strong></td>
+            <td><code>manual/</code></td>
+            <td>Baseline Web Speech API capture: user taps Start, dictates Telugu, and edits text manually.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Direct Voice</strong></td>
+            <td><code>direct-voice/</code></td>
+            <td>Removed the initial tap — starts listening automatically on page load.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Direct Print</strong></td>
+            <td><code>direct-print/</code></td>
+            <td>Isolated only the transcript inside <code>#printArea</code> via <code>@media print</code> so the browser UI never prints onto a thermal receipt.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Printer-Width Split</strong></td>
+            <td><code>2-inch/</code> &amp; <code>3-inch/</code></td>
+            <td>Physical 58 mm and 80 mm rolls have completely different margins and font needs. Splitting them into independent folders stopped fixes for one printer from breaking the other.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Auto-Print v1</strong></td>
+            <td><code>3-inch/auto-print/</code></td>
+            <td>Client insight: why tap Print after every item? On each <code>isFinal</code> phrase, copy it to <code>#printArea</code>, call <code>window.print()</code>, clear the box, and keep listening.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Auto-Print v2</strong></td>
+            <td><code>3-inch/auto-print-v2/</code></td>
+            <td>Built beside v1 (keeping v1 untouched) to solve real kiosk UX gaps: 100% Telugu operator UI, giant scroll-free display, and automatic recovery when a USB mic or internet connection drops and returns.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>What Changed in Auto-Print v2 (And Why)</h2>
+      <div class="callout">
+        <strong>One phrase at a time deserves a stage, not a textarea.</strong><br>
+        In v1, a scrolling multi-line <code>&lt;textarea&gt;</code> showed tiny text even though every phrase was cleared and printed immediately. In v2, the viewport locks to <code>100dvh</code> with zero scroll and renders the spoken/printed Telugu line in bold responsive typography (<code>clamp(2rem, 1rem + 4vw, 4.75rem)</code>) using <strong>Noto Sans Telugu</strong>.
+      </div>
+
+      <div class="callout warn">
+        <strong>The silent failure mode we caught in v1:</strong><br>
+        In v1, an <code>audio-capture</code> error (USB mic unplugged) or <code>network</code> error (Wi-Fi blip) flipped <code>shouldBeRunning = false</code> and stopped recognition permanently until someone physically tapped Start again. On an unattended POS kiosk, that means the operator thinks the app is frozen.
+      </div>
+
+      <p><strong>How v2 recovers automatically:</strong></p>
+      <ul>
+        <li>Tracks <code>state.userStopped</code> separately from transient hardware/network faults — it only stops permanently when the operator intentionally taps Stop.</li>
+        <li>Listens to <code>navigator.mediaDevices</code> <code>devicechange</code> events so unplugging and replugging a USB microphone triggers a clean restart after a short settle delay.</li>
+        <li>Listens to <code>window</code> <code>online</code> / <code>offline</code> events so Chrome's speech service cleanly pauses offline and resumes the moment connectivity returns.</li>
+        <li>Applies gentle backoff retries on transient capture/network errors and surfaces live status purely in Telugu.</li>
+      </ul>
+
+      <h2>Folder &amp; Module Structure</h2>
+      <pre><code>speech-to-text/
+├── index.html                  # Pure-Telugu landing page (touch-friendly cards)
+├── docs/                       # English developer documentation (this site)
+├── 2-inch/                     # Self-contained 58 mm variants
+│   ├── direct-print/
+│   ├── direct-voice/
+│   └── manual/
+└── 3-inch/                     # Self-contained 80 mm variants
+    ├── direct-print/           # Manual print button (21pt, 6 mm left padding)
+    ├── auto-print/             # v1 hands-free (kept intact as fallback)
+    ├── auto-print-v2/          # v2 hands-free (pure Telugu, no scroll, auto-reconnect)
+    ├── direct-voice/
+    └── manual/</code></pre>
+
+      <h2>The Binding Strategy</h2>
+      <p>Instead of scattering <code>addEventListener</code> calls across inline scripts, every variant declares UI events in <code>js/bindings.json</code> and attaches them once to the root container through <code>window.ks.domPrimitive.bindings.bindEvents("app-card", bindings, ACTIONS)</code>. Each action module stays small, single-purpose, and readable.</p>
+
+      <div class="links">
+        <a href="../index.html">← Docs Home</a> ·
+        <a href="../02-printing-and-hardware/index.html">Next: Chapter 02 — Thermal Printing &amp; Hardware →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

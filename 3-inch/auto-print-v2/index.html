@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="te">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>తెలుగు స్వయంచాలక ముద్రణ — వెర్షన్ 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="back-link" href="../../index.html">← వెనుకకు</a>
+            <div class="heading-group">
+                <h1>🎤 తెలుగు స్వయంచాలక ముద్రణ</h1>
+                <span class="version-badge">వెర్షన్ 2</span>
+            </div>
+            <div class="status-pill">
+                <span class="status-dot idle" id="statusDot"></span>
+                <span id="stText" class="idle">సిద్ధం</span>
+            </div>
+        </header>
+
+        <section id="app-card" class="card">
+            <div class="live-stage" aria-live="polite">
+                <div id="liveLabel" class="live-label">మాట్లాడండి…</div>
+                <div id="displayText" class="display-text empty">మీ మాటలు ఇక్కడ పెద్దగా కనిపిస్తాయి</div>
+                <div id="heardLine" class="heard-line">చివరగా ముద్రించినది: —</div>
+            </div>
+
+            <div class="visualizer-wrap">
+                <canvas id="visualizer" height="44" aria-hidden="true"></canvas>
+            </div>
+
+            <div id="errorBanner" class="error-banner hidden" role="alert">
+                <span aria-hidden="true">⚠️</span>
+                <span id="errorMessage" class="error-message"></span>
+            </div>
+
+            <div class="actions">
+                <button id="startBtn" class="btn btn-start" type="button">
+                    <span aria-hidden="true">🎤</span> ప్రారంభించు
+                </button>
+                <button id="stopBtn" class="btn btn-stop" type="button" disabled>
+                    <span aria-hidden="true">■</span> ఆపు
+                </button>
+                <button id="printBtn" class="btn btn-print" type="button" disabled>
+                    <span aria-hidden="true">🖨️</span> మళ్ళీ ముద్రించు
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="printArea" aria-hidden="true"></div>
+
+    <script src="https://keshavsoft.github.io/dom-primitive-bindings/dist/min.js" type="module"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

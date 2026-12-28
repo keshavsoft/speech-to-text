@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02 · Thermal Printing &amp; Hardware | Speech to Text Docs</title>
+  <style>
+    :root{--ink:#182438;--muted:#64748b;--line:#dbe3ec;--blue:#173b61;--blue2:#245b86;--pale:#f3f7fb;--soft:#edf4fa;--green:#16734b;--amber:#9a5b12;--codebg:#0f172a;--codefg:#e2e8f0}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1120px;margin:30px auto;padding:0 18px 60px}
+    .shell{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+    nav{display:flex;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:22px;font-size:14px}
+    nav a{color:#205987;text-decoration:none;font-weight:650}
+    .hero{background:var(--blue);color:#fff;border-radius:14px;padding:28px 32px}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9d9e9;font-weight:800}
+    .hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0}
+    .hero p{color:#e2edf7;margin:8px 0 0;max-width:780px}
+    h2{font-size:22px;line-height:1.25;margin:30px 0 10px;color:var(--ink)}
+    p{margin:8px 0;max-width:78ch}
+    .callout{background:var(--soft);border:1px solid #d7e4f0;border-left:4px solid var(--blue2);border-radius:10px;padding:14px 18px;margin:16px 0}
+    .callout.warn{background:#fdf3e6;border-color:#f2d6b0;border-left-color:var(--amber)}
+    pre{background:var(--codebg);color:var(--codefg);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0 16px}
+    code{background:#eef3f8;padding:2px 6px;border-radius:5px;font-size:14px}
+    pre code{background:transparent;padding:0;color:inherit}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:#f3f7fb;color:var(--blue)}
+    .links{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    @media(max-width:760px){.shell{padding:16px}.hero{padding:22px 20px}pre{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="shell">
+      <nav>
+        <a href="../index.html">← Docs Home</a>
+        <a href="../01-journey/index.html">← 01 · Evolution &amp; Architecture</a>
+        <a href="../../index.html">Live App (Telugu UI)</a>
+      </nav>
+
+      <header class="hero">
+        <div class="eyebrow">Chapter 02 · Real-World Lessons</div>
+        <h1>Thermal Printing &amp; Hardware</h1>
+        <p>Why printing Telugu from a web page to a USB thermal receipt printer is really a graphics problem — and the exact CSS + CUPS lessons we learned on a live Posiflex kiosk.</p>
+      </header>
+
+      <h2>Why Graphics Printing Matters for Telugu</h2>
+      <p>Raw ESC/POS text queues only understand built-in ASCII/code-page printer fonts — they cannot shape Telugu conjuncts properly. Printing through a raster CUPS filter (<code>rastertozj</code>) turns the browser's rendered page into a crisp bitmap using real system/web fonts (<strong>Noto Sans Telugu</strong>), so whatever looks right on screen prints identically on thermal paper.</p>
+
+      <h2>Lessons From the Physical Receipt</h2>
+      <div class="callout warn">
+        <strong>1. Why the first letters got clipped (<code>SU</code> missing in <code>SUGAR 1KG</code>):</strong><br>
+        Thermal print heads have a small physical non-printable dead zone on the left edge. Setting <code>margin: 0; padding: 0;</code> placed characters at <code>x = 0 mm</code>, slicing off the start of every line. Adding <code>padding-left: 6mm</code> on <code>#printArea</code> brought every glyph cleanly inside the head.
+      </div>
+      <div class="callout warn">
+        <strong>2. Why paper was either wasted or cut too tightly:</strong><br>
+        On <code>pos58.ppd</code>, <code>BlankSpace=True</code> forced the printer to feed the entire fixed page height (e.g. 65 mm) even for a single word. Switching to <code>BlankSpace=False</code> trimmed blank space, and switching <code>FeedWhere</code> from <code>AfterJob</code> to <code>AfterPage</code> ensured <code>FeedDist</code> actually fed paper <em>before</em> the auto-cutter fired.
+      </div>
+      <div class="callout warn">
+        <strong>3. Why printing initially took ~30 seconds per slip:</strong><br>
+        On headless Ubuntu Server, CUPS waited on D-Bus replies from <code>colord</code> (desktop color management) until timing out (~25–30s). Masking <code>colord.service</code> dropped latency to milliseconds.
+      </div>
+
+      <h2>What the Print Stylesheet Does</h2>
+      <p>During screen rendering, <code>#printArea</code> stays hidden. During <code>window.print()</code>, every element except <code>#printArea</code> hides, leaving only clean black-on-white receipt text sized for thermal paper:</p>
+      <pre><code>@media print {
+    @page { size: 80mm auto; margin: 0; }
+    body &gt; :not(#printArea) { display: none !important; }
+    #printArea {
+        display: block !important;
+        margin: 0;
+        padding: 0 2mm 4mm 6mm;
+        font-size: 21pt;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}</code></pre>
+
+      <h2>Runtime Requirements &amp; Companion Setup</h2>
+      <table>
+        <thead>
+          <tr><th>Requirement</th><th>Why It Matters</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>HTTPS or localhost</strong></td><td>Browsers block microphone access (<code>getUserMedia</code>) and speech recognition on plain HTTP or <code>file://</code>.</td></tr>
+          <tr><td><strong>Chrome or Edge</strong></td><td>Provides <code>webkitSpeechRecognition</code> / <code>SpeechRecognition</code> with reliable <code>te-IN</code> recognition (unsupported on iOS browsers).</td></tr>
+          <tr><td><strong>Internet connection</strong></td><td>Chrome routes Web Speech API audio to Google's speech recognition service; <code>auto-print-v2</code> pauses and auto-resumes across drops.</td></tr>
+          <tr><td><strong>Silent kiosk printing</strong></td><td>Launch Chrome with <code>--kiosk --kiosk-printing</code> so <code>window.print()</code> sends straight to the default CUPS queue with no print dialog.</td></tr>
+          <tr><td><strong>USB portability</strong></td><td>Both CUPS (via device URI/serial) and PipeWire/WirePlumber (via audio device name) follow devices across USB ports automatically.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Verified reference hardware:</strong> Posiflex all-in-one desktop running Ubuntu Server 26.04.1 LTS (<code>x86_64</code>), <code>eGalaxTouch (0eef:c000)</code> touchscreen, <code>GDMicroelectronics (28e9:0289)</code> USB thermal printer with auto-cutter, <code>PCM2902 (08bb:2902)</code> USB microphone, <code>cage</code> + Google Chrome.
+      </div>
+
+      <div class="links">
+        <a href="../index.html">← Docs Home</a> ·
+        <a href="../01-journey/index.html">← Chapter 01 — Evolution &amp; Architecture</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
