@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="te">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>3-Inch (80 mm) — All Versions</title>
+    <script>
+        if (
+            location.protocol !== "file:" &&
+            !location.pathname.endsWith("/") &&
+            !location.pathname.endsWith(".html")
+        ) {
+            history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #14141b;
+            --surface-hover: #1c1c28;
+            --border: rgba(255, 255, 255, 0.12);
+            --border-hover: #6366f1;
+            --accent-new: #16a34a;
+            --accent-v2: #2563eb;
+            --text: #f4f4f5;
+            --muted: #b4b4be;
+            --font: "Noto Sans Telugu", "Nirmala UI", "Gautami", system-ui, sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-block-size: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-block: max(1.25rem, env(safe-area-inset-top, 0px)) max(1.25rem, env(safe-area-inset-bottom, 0px));
+            padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+            line-height: 1.5;
+            overflow-wrap: break-word;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        main {
+            inline-size: 100%;
+            max-inline-size: 1060px;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(1rem, 2.5dvh, 1.5rem);
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: safe center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .heading-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-inline-size: 0;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 1rem + 2vw, 2.3rem);
+            font-weight: 800;
+            text-wrap: balance;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.1rem);
+            text-wrap: pretty;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 46px;
+            padding-inline: 1rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 700;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            outline: 2px solid #818cf8;
+            outline-offset: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(0.8rem, 2dvh, 1.15rem);
+        }
+
+        a.card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-block-size: 148px;
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: clamp(1.1rem, 2.5vw, 1.45rem);
+            transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+        }
+
+        a.card:hover,
+        a.card:focus-visible {
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+            outline: 2px solid #818cf8;
+            outline-offset: 2px;
+        }
+
+        a.card:active {
+            transform: scale(0.985);
+        }
+
+        a.card.featured {
+            border-color: rgba(22, 163, 74, 0.55);
+            background: linear-gradient(145deg, rgba(22, 163, 74, 0.14), #14141b 70%);
+        }
+
+        a.card.featured:hover,
+        a.card.featured:focus-visible {
+            border-color: var(--accent-new);
+            background: linear-gradient(145deg, rgba(22, 163, 74, 0.24), #1b2220 70%);
+        }
+
+        .card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+        }
+
+        .folder-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e4e4e7;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.16rem 0.6rem;
+            border-radius: 99px;
+            color: #fff;
+            background: var(--accent-new);
+        }
+
+        .badge.v2 {
+            background: var(--accent-v2);
+        }
+
+        .badge.old {
+            background: #4f46e5;
+        }
+
+        .card-title {
+            font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.38rem);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--muted);
+            text-wrap: pretty;
+            margin-block-end: auto;
+        }
+
+        .card-open {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-block-start: 0.25rem;
+        }
+
+        a.card.featured .card-open {
+            color: #86efac;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            color: #d4d4d8;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <div class="heading-wrap">
+                <h1>🧾 3-Inch (80 mm) Versions</h1>
+                <p class="subtitle">Pick any folder below to open its app</p>
+            </div>
+            <a class="back-link" href="../index.html">← హోమ్</a>
+        </header>
+
+        <section class="grid" aria-label="3-inch app folders">
+            <a class="card featured" href="./touch-grid/">
+                <div class="card-top">
+                    <span class="folder-pill">touch-grid/</span>
+                    <span class="badge">కొత్తది</span>
+                </div>
+                <div class="card-title">🧾 తెలుగు టచ్ ముద్రణ</div>
+                <p class="card-desc">Item boxes grouped by MK-1, PK-1, MIXED, MK-2, PK-4, and OTH with live total count, batch print &amp; instant print modes.</p>
+                <span class="card-open">Open →</span>
+            </a>
+
+            <a class="card" href="./auto-print-v2/">
+                <div class="card-top">
+                    <span class="folder-pill">auto-print-v2/</span>
+                    <span class="badge v2">వెర్షన్ 2</span>
+                </div>
+                <div class="card-title">✨ తెలుగు స్వయంచాలక ముద్రణ</div>
+                <p class="card-desc">Pure Telugu kiosk UI, scroll-free display, auto-reconnect on mic/network drops, and speak-to-print.</p>
+                <span class="card-open">Open →</span>
+            </a>
+
+            <a class="card" href="./auto-print/">
+                <div class="card-top">
+                    <span class="folder-pill">auto-print/</span>
+                    <span class="badge old">v1</span>
+                </div>
+                <div class="card-title">⚡ Auto-Print</div>
+                <p class="card-desc">Speak → auto-print &amp; cut → clears automatically for the next word.</p>
+                <span class="card-open">Open →</span>
+            </a>
+
+            <a class="card" href="./direct-print/">
+                <div class="card-top">
+                    <span class="folder-pill">direct-print/</span>
+                    <span class="badge old">v4</span>
+                </div>
+                <div class="card-title">🖨️ Direct Print</div>
+                <p class="card-desc">Auto-listens and prints on button tap with zero margins.</p>
+                <span class="card-open">Open →</span>
+            </a>
+
+            <a class="card" href="./direct-voice/">
+                <div class="card-top">
+                    <span class="folder-pill">direct-voice/</span>
+                </div>
+                <div class="card-title">🎤 Direct Voice</div>
+                <p class="card-desc">Listening starts automatically on page load.</p>
+                <span class="card-open">Open →</span>
+            </a>
+
+            <a class="card" href="./manual/">
+                <div class="card-top">
+                    <span class="folder-pill">manual/</span>
+                </div>
+                <div class="card-title">▶️ Manual</div>
+                <p class="card-desc">Click Start when you are ready to speak.</p>
+                <span class="card-open">Open →</span>
+            </a>
+        </section>
+
+        <footer>
+            Shared assets (no app page): <code>js/</code> · <code>style.css</code>
+        </footer>
+    </main>
+</body>
+
+</html>
