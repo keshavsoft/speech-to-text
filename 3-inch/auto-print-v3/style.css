@@ -293,6 +293,55 @@ h1 {
     }
 }
 
+.hidden {
+    display: none !important;
+}
+
+.mode-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+}
+
+.mode-btn {
+    border: none;
+    background: transparent;
+    color: #b4b4be;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.mode-btn.active {
+    background: #16a34a;
+    color: #fff;
+}
+
+.manual-input {
+    inline-size: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    color: #f4f4f5;
+    font-family: var(--font);
+    font-size: clamp(1.3rem, 1rem + 1.5vw, 2rem);
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    resize: vertical;
+    outline: none;
+}
+
+.manual-input:focus {
+    border-color: #16a34a;
+}
+
 #printArea {
     display: none;
 }
@@ -319,11 +368,60 @@ h1 {
         display: none !important;
     }
 
-    #printArea {
+    .hidden {
+    display: none !important;
+}
+
+.mode-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+}
+
+.mode-btn {
+    border: none;
+    background: transparent;
+    color: #b4b4be;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.mode-btn.active {
+    background: #16a34a;
+    color: #fff;
+}
+
+.manual-input {
+    inline-size: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    color: #f4f4f5;
+    font-family: var(--font);
+    font-size: clamp(1.3rem, 1rem + 1.5vw, 2rem);
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    resize: vertical;
+    outline: none;
+}
+
+.manual-input:focus {
+    border-color: #16a34a;
+}
+
+#printArea {
         display: block !important;
         width: 80mm;
         margin: 0;
-        padding: 0 2mm 4mm 6mm;
+        padding: 0 1mm 2mm 1mm;
         border: none;
         background: #fff;
         color: #000;

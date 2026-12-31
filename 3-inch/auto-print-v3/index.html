@@ -21,6 +21,10 @@
                 <h1>🎤 తెలుగు స్వయంచాలక ముద్రణ</h1>
                 <span class="version-badge">వెర్షన్ 3</span>
             </div>
+            <div class="mode-toggle" role="group" aria-label="మోడ్">
+                <button id="modeAutoBtn" class="mode-btn active" type="button">ఆటో</button>
+                <button id="modeManualBtn" class="mode-btn" type="button">మాన్యువల్</button>
+            </div>
             <div class="status-pill">
                 <span class="status-dot idle" id="statusDot"></span>
                 <span id="stText" class="idle">సిద్ధం</span>
@@ -31,6 +35,7 @@
             <div class="live-stage" aria-live="polite">
                 <div id="liveLabel" class="live-label">మాట్లాడండి…</div>
                 <div id="displayText" class="display-text empty">మీ మాటలు ఇక్కడ పెద్దగా కనిపిస్తాయి</div>
+                <textarea id="manualInput" class="manual-input hidden" rows="3" placeholder="ఇక్కడ టైప్ చేయండి…"></textarea>
                 <div id="heardLine" class="heard-line">చివరగా ముద్రించినది: —</div>
             </div>
 
