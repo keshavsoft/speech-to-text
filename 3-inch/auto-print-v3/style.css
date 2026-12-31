@@ -421,12 +421,12 @@ h1 {
         display: block !important;
         width: 80mm;
         margin: 0;
-        padding: 25mm 2mm 25mm 2mm;
+        padding: 12mm 2mm 25mm 2mm;
         border: none;
         background: #fff;
         color: #000;
         font-family: var(--font);
-        font-size: 21pt;
+        font-size: 32pt;
         line-height: 1.5;
         white-space: pre-wrap;
         word-break: break-word;
