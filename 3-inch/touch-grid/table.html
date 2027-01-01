@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="te">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Touch-Grid — Groups &amp; Items Table</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #14141b;
+            --border: rgba(255, 255, 255, 0.14);
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --accent: #4f46e5;
+            --font: "Noto Sans Telugu", "Nirmala UI", system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        h1 { margin: 0; font-size: 1.35rem; }
+        .meta { color: var(--muted); font-size: 0.9rem; }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        select,
+        input[type="search"] {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+        }
+        input[type="search"] {
+            min-width: 220px;
+        }
+        a.btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>Touch-Grid — Groups &amp; Items</h1>
+            <div id="summary" class="meta">Loading touch-grid.json...</div>
+        </div>
+        <div class="controls">
+            <select id="groupSelect" aria-label="Filter by group">
+                <option value="">All Groups</option>
+            </select>
+            <input id="searchInput" type="search" placeholder="Filter groups or items..." />
+            <a class="btn" href="./index.html">Cards View</a>
+        </div>
+    </header>
+
+    <div id="tableTarget" class="table-wrap"></div>
+
+    <script type="module" src="./js/table/index.js"></script>
+</body>
+
+</html>

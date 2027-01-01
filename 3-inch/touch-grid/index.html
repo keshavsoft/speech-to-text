@@ -5,7 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>తెలుగు టచ్ ముద్రణ — కొత్త వెర్షన్</title>
-    <script>
+    <script type="module">
+        import "./json-renderers-build-simple.min.js";
         if (
             location.protocol !== "file:" &&
             !location.pathname.endsWith("/") &&
@@ -1044,7 +1045,8 @@
     <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
     <div id="printArea" aria-hidden="true"></div>
 
-    <script>
+    <script type="module">
+        import "./json-renderers-build-simple.min.js";
         // Single data-driven catalog — rename, reorder, or add any item right here.
         const CATALOG = {
             mk1: {
@@ -1245,123 +1247,178 @@
             panels: Array.from(document.querySelectorAll('[role="tabpanel"]'))
         };
 
-        function createLegend() {
-            const legend = document.createElement("div");
-            legend.className = "legend-mini";
+        const { appendToDom } = globalThis.ks.jsonToDom;
+
+        function buildLegendSpec() {
             const entries = [
                 { color: "#eab308", text: "₹" },
                 { color: "#22c55e", text: "చిన్న kg" },
                 { color: "#60a5fa", text: "బల్క్ kg" }
             ];
-            for (const entry of entries) {
-                const span = document.createElement("span");
-                const dot = document.createElement("span");
-                dot.className = "legend-dot";
-                dot.style.background = entry.color;
-                dot.setAttribute("aria-hidden", "true");
-                span.append(dot, entry.text);
-                legend.append(span);
-            }
-            return legend;
+            return {
+                tag: "div",
+                attributes: { class: "legend-mini" },
+                children: entries.map((entry) => ({
+                    tag: "span",
+                    children: [
+                        {
+                            tag: "span",
+                            attributes: {
+                                class: "legend-dot",
+                                style: `background: ${entry.color}`,
+                                "aria-hidden": "true"
+                            }
+                        },
+                        entry.text
+                    ]
+                }))
+            };
         }
 
-        function createTile(item) {
+        function buildTileSpec(item) {
             const meta = ITEM_MAP.get(item.id);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "item-tile";
-            btn.dataset.itemId = item.id;
-            btn.dataset.kind = item.kind;
-            btn.setAttribute("aria-label", `${meta.groupTitle} ${item.label}`);
-
-            const main = document.createElement("span");
-            main.className = "tile-main";
-            main.textContent = item.label;
-
-            const sub = document.createElement("span");
-            sub.className = "tile-sub";
-            sub.textContent = item.sub;
-
-            const badge = document.createElement("span");
-            badge.className = "tile-badge hidden";
-            badge.setAttribute("aria-hidden", "true");
-            badge.textContent = "0";
-
-            btn.append(main, sub, badge);
-            btn.addEventListener("click", () => handleItemTap(item.id, btn));
-            return btn;
+            return {
+                tag: "button",
+                attributes: {
+                    type: "button",
+                    class: "item-tile",
+                    "data-item-id": item.id,
+                    "data-kind": item.kind,
+                    "aria-label": `${meta.groupTitle} ${item.label}`
+                },
+                children: [
+                    {
+                        tag: "span",
+                        attributes: { class: "tile-main" },
+                        textContent: item.label
+                    },
+                    {
+                        tag: "span",
+                        attributes: { class: "tile-sub" },
+                        textContent: item.sub
+                    },
+                    {
+                        tag: "span",
+                        attributes: {
+                            class: "tile-badge hidden",
+                            "aria-hidden": "true"
+                        },
+                        textContent: "0"
+                    }
+                ]
+            };
         }
 
-        function createGroupCard(group, { isSolo = false, isMixed = false } = {}) {
-            const card = document.createElement("section");
-            card.className = isSolo ? "group-card is-solo" : "group-card";
-            card.style.setProperty("--group-accent", group.accent);
-
-            const head = document.createElement("div");
-            head.className = "group-head";
-
-            const title = document.createElement("h2");
-            title.className = "group-title";
-            const code = document.createElement("span");
-            code.className = "group-code";
-            code.textContent = group.code;
-            title.append(code, group.title);
-            head.append(title);
+        function buildGroupCardSpec(group, { isSolo = false, isMixed = false } = {}) {
+            const headChildren = [
+                {
+                    tag: "h2",
+                    attributes: { class: "group-title" },
+                    children: [
+                        {
+                            tag: "span",
+                            attributes: { class: "group-code" },
+                            textContent: group.code
+                        },
+                        group.title
+                    ]
+                }
+            ];
 
             if (group.showLegend) {
-                head.append(createLegend());
-            }
-            card.append(head);
-
-            if (isMixed) {
-                const body = document.createElement("div");
-                body.className = "mixed-body";
-
-                const packsGrid = document.createElement("div");
-                packsGrid.className = "mixed-packs";
-                for (const item of group.items) {
-                    packsGrid.append(createTile(item));
-                }
-
-                const dhanBlock = document.createElement("div");
-                dhanBlock.className = "dhaniya-block";
-                for (const item of group.extras || []) {
-                    dhanBlock.append(createTile(item));
-                }
-
-                body.append(packsGrid, dhanBlock);
-                card.append(body);
-            } else {
-                const grid = document.createElement("div");
-                grid.className = "tile-grid-3x3";
-                for (const item of group.items) {
-                    grid.append(createTile(item));
-                }
-                card.append(grid);
+                headChildren.push(buildLegendSpec());
             }
 
-            return card;
+            const bodySpec = isMixed
+                ? {
+                    tag: "div",
+                    attributes: { class: "mixed-body" },
+                    children: [
+                        {
+                            tag: "div",
+                            attributes: { class: "mixed-packs" },
+                            children: group.items.map(buildTileSpec)
+                        },
+                        {
+                            tag: "div",
+                            attributes: { class: "dhaniya-block" },
+                            children: (group.extras || []).map(buildTileSpec)
+                        }
+                    ]
+                }
+                : {
+                    tag: "div",
+                    attributes: { class: "tile-grid-3x3" },
+                    children: group.items.map(buildTileSpec)
+                };
+
+            return {
+                tag: "section",
+                attributes: {
+                    class: isSolo ? "group-card is-solo" : "group-card",
+                    style: `--group-accent: ${group.accent}`
+                },
+                children: [
+                    {
+                        tag: "div",
+                        attributes: { class: "group-head" },
+                        children: headChildren
+                    },
+                    bodySpec
+                ]
+            };
+        }
+
+        function wireTileClicks(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container || container.dataset.wired === "true") return;
+            container.dataset.wired = "true";
+            container.addEventListener("click", (event) => {
+                const btn = event.target.closest(".item-tile");
+                if (!btn || !container.contains(btn)) return;
+                handleItemTap(btn.dataset.itemId, btn);
+            });
         }
 
         function renderCatalog() {
-            const mainInner = document.getElementById("panel-inner-main");
-            const topRow = document.createElement("div");
-            topRow.className = "main-top-row";
-            topRow.append(
-                createGroupCard(CATALOG.mk1),
-                createGroupCard(CATALOG.pk1)
-            );
-            mainInner.append(topRow, createGroupCard(CATALOG.mixed, { isMixed: true }));
+            appendToDom({
+                jsonSpec: [
+                    {
+                        tag: "div",
+                        attributes: { class: "main-top-row" },
+                        children: [
+                            buildGroupCardSpec(CATALOG.mk1),
+                            buildGroupCardSpec(CATALOG.pk1)
+                        ]
+                    },
+                    buildGroupCardSpec(CATALOG.mixed, { isMixed: true })
+                ],
+                targetHtmlId: "panel-inner-main",
+                appendPosition: "replace"
+            });
 
-            document.getElementById("panel-inner-mk2").append(
-                createGroupCard(CATALOG.mk2, { isSolo: true })
-            );
-            document.getElementById("panel-inner-pk4").append(
-                createGroupCard(CATALOG.pk4, { isSolo: true })
-            );
-            document.getElementById("panel-inner-oth").append(
-                createGroupCard(CATALOG.oth, { isSolo: true })
-            );
+            appendToDom({
+                jsonSpec: buildGroupCardSpec(CATALOG.mk2, { isSolo: true }),
+                targetHtmlId: "panel-inner-mk2",
+                appendPosition: "replace"
+            });
+
+            appendToDom({
+                jsonSpec: buildGroupCardSpec(CATALOG.pk4, { isSolo: true }),
+                targetHtmlId: "panel-inner-pk4",
+                appendPosition: "replace"
+            });
+
+            appendToDom({
+                jsonSpec: buildGroupCardSpec(CATALOG.oth, { isSolo: true }),
+                targetHtmlId: "panel-inner-oth",
+                appendPosition: "replace"
+            });
+
+            wireTileClicks("panel-inner-main");
+            wireTileClicks("panel-inner-mk2");
+            wireTileClicks("panel-inner-pk4");
+            wireTileClicks("panel-inner-oth");
         }
 
         function getCartTotal() {

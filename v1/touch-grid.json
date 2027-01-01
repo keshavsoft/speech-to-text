@@ -1,0 +1,106 @@
+{
+  "groups": [
+    {
+      "id": "mk1",
+      "tab": "main",
+      "code": "MK-1",
+      "title": "మసాలా కారం - 1",
+      "items": [
+        { "id": "mk1-r20", "label": "₹20", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mk1-r50", "label": "₹50", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mk1-r100", "label": "₹100", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mk1-250g", "label": "1/4 kg", "sub": "పావు కేజీ", "kind": "small" },
+        { "id": "mk1-500g", "label": "1/2 kg", "sub": "అర కేజీ", "kind": "small" },
+        { "id": "mk1-1kg", "label": "1 kg", "sub": "కేజీ", "kind": "small" },
+        { "id": "mk1-5kg", "label": "5 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "mk1-10kg", "label": "10 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "mk1-20kg", "label": "20 kg", "sub": "బల్క్", "kind": "bulk" }
+      ]
+    },
+    {
+      "id": "pk1",
+      "tab": "main",
+      "code": "PK-1",
+      "title": "పసుపు కారం - 1",
+      "items": [
+        { "id": "pk1-r20", "label": "₹20", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "pk1-r50", "label": "₹50", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "pk1-r100", "label": "₹100", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "pk1-250g", "label": "1/4 kg", "sub": "పావు కేజీ", "kind": "small" },
+        { "id": "pk1-500g", "label": "1/2 kg", "sub": "అర కేజీ", "kind": "small" },
+        { "id": "pk1-1kg", "label": "1 kg", "sub": "కేజీ", "kind": "small" },
+        { "id": "pk1-5kg", "label": "5 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "pk1-10kg", "label": "10 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "pk1-20kg", "label": "20 kg", "sub": "బల్క్", "kind": "bulk" }
+      ]
+    },
+    {
+      "id": "mixed",
+      "tab": "main",
+      "code": "MIXED",
+      "title": "రెండు రకాలు కలిపినది",
+      "items": [
+        { "id": "mix-r50", "label": "₹50", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mix-r100", "label": "₹100", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mix-250g", "label": "1/4 kg", "sub": "పావు కేజీ", "kind": "small" },
+        { "id": "mix-500g", "label": "1/2 kg", "sub": "అర కేజీ", "kind": "small" },
+        { "id": "mix-1kg", "label": "1 kg", "sub": "కేజీ", "kind": "small" }
+      ],
+      "extras": [
+        { "id": "dhan-1", "label": "ధనియాల పొడి 1", "sub": "ధనియాల పొడి", "groupLabel": "ధనియాల పొడి", "kind": "dhaniya" },
+        { "id": "dhan-2", "label": "ధనియాల పొడి 2", "sub": "ధనియాల పొడి", "groupLabel": "ధనియాల పొడి", "kind": "dhaniya" }
+      ]
+    },
+    {
+      "id": "mk2",
+      "tab": "mk2",
+      "code": "MK-2",
+      "title": "మసాలా కారం - 2",
+      "items": [
+        { "id": "mk2-r50", "label": "₹50", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mk2-r100", "label": "₹100", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "mk2-250g", "label": "1/4 kg", "sub": "పావు కేజీ", "kind": "small" },
+        { "id": "mk2-500g", "label": "1/2 kg", "sub": "అర కేజీ", "kind": "small" },
+        { "id": "mk2-1kg", "label": "1 kg", "sub": "కేజీ", "kind": "small" },
+        { "id": "mk2-5kg", "label": "5 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "mk2-10kg", "label": "10 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "mk2-15kg", "label": "15 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "mk2-20kg", "label": "20 kg", "sub": "బల్క్", "kind": "bulk" }
+      ]
+    },
+    {
+      "id": "pk4",
+      "tab": "pk4",
+      "code": "PK-4",
+      "title": "పసుపు కారం - 4",
+      "items": [
+        { "id": "pk4-r50", "label": "₹50", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "pk4-r100", "label": "₹100", "sub": "రూపాయలు", "kind": "rupee" },
+        { "id": "pk4-250g", "label": "1/4 kg", "sub": "పావు కేజీ", "kind": "small" },
+        { "id": "pk4-500g", "label": "1/2 kg", "sub": "అర కేజీ", "kind": "small" },
+        { "id": "pk4-1kg", "label": "1 kg", "sub": "కేజీ", "kind": "small" },
+        { "id": "pk4-5kg", "label": "5 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "pk4-10kg", "label": "10 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "pk4-15kg", "label": "15 kg", "sub": "బల్క్", "kind": "bulk" },
+        { "id": "pk4-20kg", "label": "20 kg", "sub": "బల్క్", "kind": "bulk" }
+      ]
+    },
+    {
+      "id": "oth",
+      "tab": "oth",
+      "code": "OTH",
+      "title": "ఇతర రకాలు",
+      "items": [
+        { "id": "oth-ms3", "label": "MS-3", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-ms5", "label": "MS-5", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-ms6", "label": "MS-6", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-vbr", "label": "VBRPS", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-gulla", "label": "గుల్ల కారం", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-pkum", "label": "పసుపు కుంకుమ", "sub": "ఇతర రకం", "kind": "other" },
+        { "id": "oth-pacha1", "label": "పచ్చ కారం 1", "sub": "పచ్చ కారం", "kind": "other" },
+        { "id": "oth-pacha330", "label": "పచ్చ కారం 330", "sub": "పచ్చ కారం", "kind": "other" },
+        { "id": "oth-pacha280", "label": "పచ్చ కారం 280", "sub": "పచ్చ కారం", "kind": "other" }
+      ]
+    }
+  ]
+}
