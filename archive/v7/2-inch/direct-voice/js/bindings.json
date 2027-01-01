@@ -1,0 +1,4 @@
+[
+    { "event": "click", "action": "handleClick" },
+    { "event": "input", "action": "handleInput" }
+]
